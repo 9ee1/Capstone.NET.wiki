@@ -129,7 +129,7 @@ using (CapstoneArmDisassembler disassembler = CapstoneDisassembler.CreateArmDisa
 }
 ```
 
-The above example is relatively simple and illustrates 3 important things. First, we enabled instruction details and enabled Skip Data Mode with a callback. Second, when an invalid instruction is encountered, Capstone will call our callback with the binary code being disassembled and the index of the byte that could not be disassembled as arguments. Our callback returns a value, in this case _2_, to tell Capstone exactly how many bytes to skip in the binary code from the index of the byte that could not be disassembled and effectively point it to the next valid instruction to continue disassembling from.
+The above example is relatively simple and illustrates 3 important things. First, we enabled instruction details and enabled Skip Data Mode with a callback. Second, when an invalid instruction is encountered, Capstone will call our callback with the binary code being disassembled and the index of the byte that could not be disassembled as arguments. Our callback returns a value, in this case `2`, to tell Capstone exactly how many bytes to skip in the binary code from the index of the byte that could not be disassembled and effectively point it to the next valid instruction to continue disassembling from.
 
 Third, while we are enumerating the instructions, we check whether or not each iterated instruction is invalid using ArmInstruction.IsInvalid. Checking whether or not an instruction is valid when Skip Data Mode is enabled is incredibly important because even if instruction details are enabled, they will not be available for invalid instructions. An exception is thrown if you attempt to access an invalid instruction's details.
 
