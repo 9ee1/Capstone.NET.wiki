@@ -135,4 +135,44 @@ Third, while we are enumerating the instructions, we check whether or not each i
 
 It's worth noting that when _Skip Data Mode_ is disabled, you'll never have a skipped data instruction, like mentioned earlier, because the disassemble operation prematurely stops when one is encountered. So checking for whether an instruction is a skipped data instruction when _Skip Data Mode_ is disabled is moot.
 
-# 
+# Customizing Skipped Data Instructions' Mnemonic
+When _Skip Data Mode_ is enabled, a disassemble operation returns skipped data instructions along with valid instructions. A skipped data instruction's mnemonic is assigned a default value by Capstone. You can however override this value. Let's look at an example:
+
+```C#
+using Gee.External.Capstone;
+using Gee.External.Capstone.Arm;
+
+using (CapstoneArmDisassembler disassembler = CapstoneDisassembler.CreateArmDisassembler(ArmDisassembleMode.Arm)) {
+    disassembler.EnableInstructionDetails = true;
+    disassembler.DisassembleSyntax = DisassembleSyntax.Intel;
+
+    // ...
+    //
+    // By enabling Skip Data Mode, Capstone will automatically skip over invalid instructions and continue
+    // disassembling at the next valid instruction it finds. In addition, we tell Capstone to set skipped data
+    // instructions' mnemonic to "db".
+    // 
+    disassembler.EnableSkipDataMode = true;
+    disassembler.SkipDataInstructionMnemonic = "db";
+
+    var binaryCode = new byte[] {
+        0xed, 0x00, 0x00, 0x00, 0x00, 0x1a, 0x5a, 0x0f, 0x1f, 0xff, 0xc2, 0x09, 0x80, 0x00, 0x00, 0x00,
+        0x07, 0xf7, 0xeb, 0x2a, 0xff, 0xff, 0x7f, 0x57, 0xe3, 0x01, 0xff, 0xff, 0x7f, 0x57, 0xeb, 0x00,
+        0xf0, 0x00, 0x00, 0x24, 0xb2, 0x4f, 0x00, 0x78
+    };
+
+    // ...
+    //
+    // This operation will return 10 instructions because it encounters an invalid 6th instruction and skipped
+    // over it because Skip Data Mode is enabled.
+    ArmInstruction[] instructions = disassembler.Disassemble(binaryCode);
+    foreach (ArmInstruction instruction in instructions) {
+        if (!instruction.IsSkippedData) {
+            // ...
+            //
+            // If the instruction is a skipped data instruction, its mnemonic == "db".
+            var instructionMnemonic = instruction.Mnemonic;
+        }
+    }
+}
+```
