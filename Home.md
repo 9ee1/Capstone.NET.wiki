@@ -1,7 +1,7 @@
 # Capstone.NET
 Capstone.NET is a .NET Core and a .NET Framework binding for the [Capstone disassembly framework](http://www.capstone-engine.org). It is written in C#, supports Capstone 4, and has a friendly and simple type safe API that is ridiculously easy to learn and quick to pick up. This Wiki will help you get started with Capstone.NET:
 
-## [[How To; Customize Instructions' Mnemonic|How To; Customize Instructions' Mnemonic]]
+## [[How To: Customize Instructions' Mnemonic|How To; Customize Instructions' Mnemonic]]
 Often, you might be interested in customizing disassembled instructions' mnemonic. Learn more by reading this topic.
 
 ## How To: Disassemble Binary Code Iteratively
